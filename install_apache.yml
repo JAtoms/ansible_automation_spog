@@ -1,0 +1,21 @@
+---
+
+- hosts: all
+  become: true
+  tasks:
+
+  - name: Update apt cache on Debian-based systems
+    apt:
+      update_cache: yes
+    when: ansible_os_family == "Debian"
+
+  - name: Update dnf cache on RedHat-based systems
+    dnf:
+      update_cache: yes
+    when: ansible_os_family == "RedHat"
+
+  - name: install the apache2/httpd package
+    package:
+      # Tells Ansible to use apache2 if Debian use Ubuntu else use httpd
+      name: "{{ 'apache2' if ansible_os_family == 'Dabian' else 'httpd' }}"
+      state: present
